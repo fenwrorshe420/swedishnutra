@@ -1,0 +1,1591 @@
+:root {
+  --navy: #071a2e;
+  --ice: #f4f7fb;
+  --sun: #f59a0b;
+  --flame: #e84e0f;
+  --ink: #0d1b2a;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --gutter: clamp(18px, 5vw, 80px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ice);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 350;
+  line-height: 1.05;
+  margin: 0;
+}
+
+em {
+  color: var(--sun);
+  font-style: italic;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sun);
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.35s, box-shadow 0.35s, background-color 0.35s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6);
+}
+
+.button--sun {
+  background: var(--sun);
+  color: var(--navy);
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--ice);
+}
+
+.button--dark {
+  background: var(--navy);
+  color: var(--ice);
+}
+
+/* navigacija */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+}
+
+.nav__logo img {
+  display: block;
+  height: 40px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav__links a:hover {
+  color: var(--flame);
+}
+
+.nav__cart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav__cart span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--navy);
+  font-size: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* traka sa sastojcima */
+.ribbon {
+  overflow: hidden;
+  padding: 18px 0;
+  background: var(--sun);
+  color: var(--navy);
+}
+
+.ribbon > div {
+  display: flex;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+
+.ribbon span {
+  font: italic 300 30px var(--serif);
+  white-space: nowrap;
+}
+
+.ribbon span::after {
+  content: '✦';
+  margin: 0 34px;
+  font-style: normal;
+  font-size: 16px;
+}
+
+/* prodavnica */
+.section {
+  padding: 120px var(--gutter);
+  text-align: center;
+}
+
+.section__title {
+  font-size: clamp(36px, 5vw, 72px);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 40px 0 52px;
+}
+
+.filters button {
+  position: relative;
+  padding: 10px 22px;
+  border: 1px solid rgba(7, 26, 46, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 14px;
+}
+
+.filters button span {
+  position: relative;
+}
+
+.filters .filters__pill {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: var(--navy);
+}
+
+.filters button[aria-pressed='true'] {
+  color: var(--ice);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+  justify-content: center;
+  gap: 24px;
+  perspective: 1200px;
+  text-align: left;
+}
+
+.card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 50px -34px rgba(7, 26, 46, 0.55);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out, box-shadow 0.35s;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.42), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.card:hover {
+  box-shadow: 0 40px 60px -34px rgba(7, 26, 46, 0.65);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 330px;
+  padding: 44px 18px 18px;
+  background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--accent) 34%, #fff), color-mix(in srgb, var(--accent) 10%, #fff) 72%);
+}
+
+.card__art img {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 16px rgba(7, 26, 46, 0.3));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card__art {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.card:hover .card__art img {
+  transform: translateY(-10px) rotate(-5deg) scale(1.07);
+}
+
+.card__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.card__body h3 {
+  font-size: 24px;
+}
+
+.card__body p {
+  margin: 8px 0 20px;
+  font-size: 14px;
+  color: #5a6775;
+}
+
+.card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.card__row strong {
+  font: 400 22px var(--serif);
+}
+
+.card__row s {
+  margin-right: 8px;
+  font-size: 15px;
+  color: #8a94a0;
+}
+
+.card__row .button {
+  position: relative;
+  z-index: 1;
+  padding: 11px 18px;
+}
+
+.shop__more {
+  margin-top: 48px;
+}
+
+/* ritual */
+.ritual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh;
+  background: radial-gradient(circle at 50% 0%, #15508a, var(--navy) 70%);
+  color: #fff;
+}
+
+.ritual__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 50px auto 0;
+}
+
+.ritual__options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  font: 300 22px/1.2 var(--serif);
+}
+
+.ritual__options img {
+  height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.ritual__options button:hover {
+  border-color: var(--sun);
+}
+
+.ritual__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+.ritual__bottle {
+  height: 340px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 24px rgba(0, 0, 0, 0.4));
+}
+
+.ritual__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* podnožje */
+.footer {
+  overflow: hidden;
+  padding: 60px var(--gutter) 40px;
+  background: #040f1c;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  text-align: center;
+}
+
+.footer__word {
+  margin: 0 0 20px;
+  font: italic 300 clamp(70px, 19vw, 280px) / 1 var(--serif);
+  color: #f59a0b;
+}
+
+/* korpa */
+.backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: rgba(8, 18, 12, 0.55);
+}
+
+.drawer {
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  padding: 26px;
+  overflow-y: auto;
+  background: var(--ice);
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer__head button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(7, 26, 46, 0.2);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.drawer__empty {
+  margin: auto;
+  color: #5a6775;
+}
+
+.drawer ul {
+  margin: 26px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer li {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(7, 26, 46, 0.12);
+}
+
+.drawer li strong,
+.drawer li div > span {
+  display: block;
+  font-size: 14px;
+}
+
+.drawer__thumb {
+  display: grid;
+  place-items: center;
+  height: 76px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.drawer__thumb img {
+  max-width: 100%;
+  height: 64px;
+  object-fit: contain;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(7, 26, 46, 0.2);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.drawer__foot {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  text-align: center;
+}
+
+.drawer__foot p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font: 400 24px var(--serif);
+}
+
+.flyer {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 120px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* papirna tekstura */
+.grain {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 800px) {
+  .nav {
+    padding-left: 16px;
+  }
+
+  .nav__logo img {
+    height: 32px;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon > div {
+    animation: none;
+  }
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* početni ekran: točak proizvoda, staklena kartica, zamućena pozadina */
+.reel {
+  --R: 1100px;
+  --H: min(56svh, 540px);
+  --cx: 50%;
+  --cy: 54%;
+  --bg: #e4f2d8;
+  --blob: #2f8f4e;
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.reel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.7), transparent 60%);
+  pointer-events: none;
+}
+
+/* zamućena pozadina: uvećana slika proizvoda i meka svjetla */
+.reel__ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reel__ambient img {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  height: 120vmin;
+  translate: -50% -50%;
+  filter: blur(70px) saturate(1.8);
+}
+
+.reel__ambient i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--blob);
+  opacity: 0.28;
+  filter: blur(40px);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.reel__ambient i.is-light {
+  background: #fff;
+  opacity: 0.7;
+}
+
+/* sjajna mrlja iza boce */
+.reel__blob {
+  position: absolute;
+  left: var(--cx);
+  top: calc(var(--cy) + 6%);
+  width: min(82vmin, 760px);
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--mx) * 12px) calc(-50% + var(--my) * 9px);
+  background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.42), transparent 42%), var(--blob);
+  border-radius: 46% 54% 58% 42% / 44% 40% 60% 56%;
+  box-shadow: inset -30px -40px 80px rgba(0, 0, 0, 0.25), inset 20px 30px 60px rgba(255, 255, 255, 0.22),
+    0 50px 90px -40px var(--blob);
+  animation: blob 14s ease-in-out infinite alternate;
+}
+
+.reel__blob::before {
+  content: '';
+  position: absolute;
+  inset: 5% 22% 58% 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(255, 255, 255, 0.6), transparent 70%);
+  filter: blur(6px);
+}
+
+.reel__blob::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.reel__wheel {
+  position: absolute;
+  z-index: 2;
+  left: var(--cx);
+  top: calc(var(--cy) + var(--R));
+  width: 0;
+  height: 0;
+  translate: calc(var(--mx) * -14px) calc(var(--my) * -8px);
+  will-change: transform, filter;
+}
+
+.reel__item {
+  position: absolute;
+  left: calc(var(--H) * -0.32);
+  top: calc(var(--H) * -0.5);
+  width: calc(var(--H) * 0.64);
+  height: var(--H);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  cursor: pointer;
+}
+
+/* rezerva bez 3D-a: proizvodi koji nisu u sredini su zamućeni */
+.reel__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--s, 1));
+  filter: blur(var(--b, 0px)) drop-shadow(0 30px 26px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 3D boce: meko (zamućeno) platno za boce sa strane i oštro za bocu u sredini */
+.reel__stage {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reel__stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reel__stage canvas.is-soft {
+  filter: blur(8px) saturate(1.1);
+}
+
+.reel--3d .reel__item img {
+  opacity: 0;
+}
+
+.reel__item:focus-visible {
+  outline-offset: 8px;
+}
+
+.reel__fruits {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: min(760px, 92vw);
+  height: min(720px, 84svh);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.reel__fruits--back {
+  z-index: 1;
+}
+
+.reel__fruits--front {
+  z-index: 3;
+}
+
+.reel__fruit {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.reel__parallax {
+  width: 100%;
+  height: 100%;
+  translate: calc(var(--mx) * var(--d) * 46px) calc(var(--my) * var(--d) * 32px);
+}
+
+.reel__float {
+  width: 100%;
+  height: 100%;
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.reel__float.is-blur,
+.reel__fruits--back .reel__float {
+  filter: blur(3px);
+}
+
+.reel__float svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.22));
+}
+
+/* staklena kartica s podacima */
+.reel__panel {
+  position: absolute;
+  z-index: 5;
+  left: var(--gutter);
+  top: 50%;
+  width: min(410px, 31vw);
+  padding: 30px 30px 26px;
+  overflow: hidden;
+  translate: 0 -44%;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 30px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0.45));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -20px 40px -26px color-mix(in srgb, var(--blob) 50%, transparent),
+    0 40px 80px -36px rgba(7, 26, 46, 0.45);
+  backdrop-filter: blur(24px) saturate(170%);
+  color: var(--ink);
+}
+
+.reel__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 58% 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent);
+  pointer-events: none;
+}
+
+/* svjetlo koje povremeno pređe preko stakla */
+.reel__panel::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 36%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  rotate: 18deg;
+  animation: sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.reel__info {
+  position: relative;
+  z-index: 1;
+}
+
+.reel__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.reel__eyebrow span {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--blob) 14%, rgba(255, 255, 255, 0.6));
+  color: color-mix(in srgb, var(--blob) 80%, #000);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.reel__eyebrow span + span {
+  background: var(--blob);
+  color: #fff;
+}
+
+.reel__info h2 {
+  font-size: clamp(30px, 2.6vw, 42px);
+}
+
+.reel__meta {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  color: #4a5866;
+}
+
+.reel__meta strong {
+  font: 400 22px var(--serif);
+  color: var(--ink);
+}
+
+.reel__teaser {
+  display: -webkit-box;
+  margin: 0 0 16px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #34414e;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.reel__chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.reel__chips li {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 #fff;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #4a5866;
+}
+
+.reel__chips b {
+  display: block;
+  font: 500 16px var(--serif);
+  color: color-mix(in srgb, var(--blob) 85%, #000);
+}
+
+.reel__dose {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #34414e;
+}
+
+.reel__dose span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--blob) 80%, #000);
+}
+
+.reel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* sjajna dugmad */
+.reel__buy {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blob) 62%, #fff), var(--blob) 55%, color-mix(in srgb, var(--blob) 82%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 24px -12px var(--blob);
+  color: #fff;
+}
+
+.reel__more {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 #fff;
+  color: var(--ink);
+}
+
+.reel__dots {
+  position: absolute;
+  z-index: 4;
+  left: var(--cx);
+  bottom: 26px;
+  display: flex;
+  gap: 2px;
+  translate: -50% 0;
+}
+
+.reel__dots button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.reel__dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--blob);
+  opacity: 0.35;
+  transition: 0.35s;
+}
+
+.reel__dots button[aria-pressed='true']::before {
+  width: 24px;
+  opacity: 1;
+}
+
+.reel__hint {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: 24px;
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--blob);
+  border-radius: 14px;
+  opacity: 0.75;
+  transition: opacity 0.4s;
+}
+
+.reel__hint i {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--blob);
+  animation: hint 1.6s ease-in-out infinite;
+}
+
+.reel[data-moved='true'] .reel__hint {
+  opacity: 0;
+}
+
+@keyframes blob {
+  50% {
+    border-radius: 58% 42% 40% 60% / 56% 60% 40% 44%;
+    rotate: 12deg;
+  }
+
+  100% {
+    border-radius: 40% 60% 54% 46% / 48% 44% 56% 52%;
+    rotate: -8deg;
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+
+  to {
+    transform: translateY(10px) rotate(6deg);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vw, -4vh) scale(1.15);
+  }
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    translate: 0 0;
+  }
+
+  100% {
+    translate: 480% 0;
+  }
+}
+
+@keyframes hint {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  80%,
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* uži ekran: kartica ide na dno, sa samo najvažnijim podacima */
+@media (max-width: 1099px) {
+  .reel {
+    --H: min(44svh, 400px);
+  }
+
+  .reel__panel {
+    left: 50%;
+    top: auto;
+    bottom: 54px;
+    width: min(560px, calc(100vw - 32px));
+    padding: 18px 20px;
+    translate: -50% 0;
+    border-radius: 24px;
+  }
+
+  .reel__teaser,
+  .reel__chips,
+  .reel__dose {
+    display: none;
+  }
+
+  .reel__eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .reel__info h2 {
+    font-size: 26px;
+  }
+
+  .reel__meta {
+    margin: 6px 0 12px;
+  }
+
+  .reel__dots {
+    bottom: 16px;
+  }
+
+  .reel__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .reel {
+    --H: min(36svh, 320px);
+  }
+
+  .reel__blob {
+    width: 96vw;
+  }
+
+  .reel__actions .button {
+    flex: 1;
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel__blob,
+  .reel__float,
+  .reel__hint i,
+  .reel__ambient i,
+  .reel__panel::after {
+    animation: none;
+  }
+}
+
+/* prodavnica: otvaranje detalja */
+.card__art {
+  cursor: pointer;
+}
+
+.card__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.card__open:hover {
+  color: var(--accent);
+}
+
+/* prozor sa svim informacijama o proizvodu */
+.backdrop--glass {
+  background: rgba(8, 18, 30, 0.35);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.details {
+  position: fixed;
+  z-index: 41;
+  inset: 4vh max(16px, calc(50vw - 580px));
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8));
+  box-shadow: inset 0 1px 0 #fff, 0 50px 100px -40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(30px) saturate(160%);
+  color: var(--ink);
+}
+
+.details__art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 40px;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 30%, #fff), color-mix(in srgb, var(--accent) 8%, #fff) 70%);
+}
+
+.details__art img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.3));
+}
+
+.details__body {
+  min-height: 0;
+  padding: 44px 44px 36px;
+  overflow-y: auto;
+}
+
+.details__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(7, 26, 46, 0.15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.details__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 80%, #000);
+}
+
+.details__eyebrow span {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.details h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+}
+
+.details__meta {
+  margin: 10px 0 18px;
+  color: #4a5866;
+}
+
+.details__meta strong {
+  font: 400 24px var(--serif);
+  color: var(--ink);
+}
+
+.details__meta s {
+  font-size: 16px;
+  color: #8a94a0;
+}
+
+.details__headline {
+  margin: 28px 0 10px;
+  font: italic 400 20px / 1.35 var(--serif);
+  color: color-mix(in srgb, var(--accent) 80%, #000);
+}
+
+.details__summary {
+  margin: 0;
+  font-size: 15px;
+  color: #34414e;
+}
+
+.details__section h3 {
+  margin: 28px 0 10px;
+  font-size: 22px;
+}
+
+.details__section p,
+.details__section li {
+  font-size: 14.5px;
+  color: #34414e;
+}
+
+.details__section p {
+  margin: 0 0 8px;
+}
+
+.details__section ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.details__section li {
+  margin-bottom: 6px;
+}
+
+.details__section li::marker {
+  color: var(--accent);
+}
+
+.details__section .details__note {
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.details__table {
+  overflow-x: auto;
+  border: 1px solid rgba(7, 26, 46, 0.1);
+  border-radius: 16px;
+}
+
+.details__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.details__table th,
+.details__table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(7, 26, 46, 0.08);
+  text-align: left;
+}
+
+.details__table td,
+.details__table thead th {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.details__table thead th {
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  font-weight: 600;
+}
+
+.details__table tbody th {
+  font-weight: 400;
+}
+
+.details__source {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #6a7684;
+}
+
+.details__source a {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .details {
+    inset: 12px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    overflow-y: auto;
+  }
+
+  .details__art {
+    padding: 30px;
+  }
+
+  .details__art img {
+    max-height: 34vh;
+  }
+
+  .details__body {
+    padding: 26px 22px;
+    overflow: visible;
+  }
+}
+
+/* vitaminska kiša iza prodavnice */
+.shop {
+  position: relative;
+  isolation: isolate;
+}
+
+.vitamins {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip; /* ne "hidden": to bi pokvarilo sticky */
+  pointer-events: none;
+}
+
+/* prati ekran dok se skroluje kroz cijelu prodavnicu */
+.vitamins__view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+.vitamins__glow {
+  position: absolute;
+  width: 62vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  animation: vitamin-glow 18s ease-in-out infinite alternate;
+}
+
+.vitamins__glow--a {
+  left: -14vmin;
+  top: 18%;
+  background: rgba(245, 154, 11, 0.3);
+}
+
+.vitamins__glow--b {
+  right: -16vmin;
+  top: 46%;
+  background: rgba(236, 217, 106, 0.42);
+}
+
+.vitamins__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.vitamins__item {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--mx) * var(--d) * 38px) calc(-50% + var(--my) * var(--d) * 26px);
+}
+
+.vitamins__float {
+  animation: vitamin-float 8s ease-in-out infinite alternate;
+}
+
+.vitamins__item svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.vitamins__layer--back {
+  opacity: 0.55;
+}
+
+.vitamins__layer--back svg {
+  filter: blur(3px);
+}
+
+.vitamins__layer--middle {
+  opacity: 0.9;
+}
+
+.vitamins__layer--middle svg,
+.vitamins__layer--front svg {
+  filter: drop-shadow(0 16px 14px rgba(232, 78, 15, 0.28));
+}
+
+.vitamins__label {
+  font: 600 24px var(--sans);
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(150, 50, 0, 0.35);
+  stroke-width: 2px;
+}
+
+.vitamins:not(.is-visible) .vitamins__float,
+.vitamins:not(.is-visible) .vitamins__glow {
+  animation-play-state: paused;
+}
+
+/* kartice su blago providne, pa se boje vide kroz njih */
+.shop .card {
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: inset 0 1px 0 #fff, 0 24px 50px -34px rgba(7, 26, 46, 0.55);
+}
+
+@keyframes vitamin-float {
+  from {
+    transform: translate(-8px, -20px) rotate(-14deg);
+  }
+
+  to {
+    transform: translate(10px, 22px) rotate(16deg);
+  }
+}
+
+@keyframes vitamin-glow {
+  to {
+    transform: translate(8vw, -6vh) scale(1.2);
+  }
+}
+
+@media (max-width: 800px) {
+  .vitamins__item {
+    display: none;
+    width: calc(var(--size) * 0.55);
+  }
+
+  .vitamins__item.is-phone {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitamins__float,
+  .vitamins__glow {
+    animation: none;
+  }
+}
+
+/* ulaz na sajt */
+.intro {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  cursor: pointer;
+}
+
+.intro__veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%, #fff 0%, #fff 34%, #fff6e6 70%, #fde9c4 100%);
+  clip-path: circle(150% at 8% 6%);
+}
+
+.intro__logo {
+  position: absolute;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+.intro__logo img,
+.intro__sheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* isti logo u dva sloja: lijevo znak, desno ime */
+.intro__mark {
+  clip-path: inset(0 66% 0 0);
+}
+
+.intro__word {
+  clip-path: inset(0 100% 0 34%);
+}
+
+.intro__sheen {
+  overflow: hidden;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+
+.intro__sheen i {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 26%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  transform: translateX(-160%);
+}
+
+.nav {
+  transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav--waiting .nav__logo img {
+  visibility: hidden;
+}

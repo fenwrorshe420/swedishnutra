@@ -1,0 +1,11 @@
+node_modules
+dist
+
+# veliki video fajlovi koje sajt više ne koristi
+*.mp4
+*.webm
+
+# tajni ključevi i lokalna podešavanja (nikad na GitHub)
+.env
+.env.*
+*.log

@@ -1,0 +1,356 @@
+[
+  {
+    "id": "kosa-koza-i-nokti",
+    "name": "Kosa Koža i Nokti",
+    "size": "500 ml",
+    "price": 26.05,
+    "inStock": true,
+    "categories": [
+      "Sve",
+      "Dodaci ishrani",
+      "Kolageni"
+    ],
+    "image": "/products/kosa-koza-i-nokti.webp"
+  },
+  {
+    "id": "hijaluronska-kiselina",
+    "name": "Hijaluronska Kiselina",
+    "size": "500 ml",
+    "price": 26.05,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/hijaluronska-kiselina.webp"
+  },
+  {
+    "id": "super-kids-multivitamin",
+    "name": "Super Dječiji Multivitamin",
+    "size": "500 ml",
+    "price": 20,
+    "inStock": true,
+    "categories": [
+      "Djeca",
+      "Sve"
+    ],
+    "image": "/products/super-kids-multivitamin.webp"
+  },
+  {
+    "id": "vitamin-c-d3",
+    "name": "Vitamin C + D3",
+    "size": "500 ml",
+    "price": 16.05,
+    "inStock": false,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/vitamin-c-d3.webp"
+  },
+  {
+    "id": "tecno-gvozdje",
+    "name": "Tečno Gvožđe",
+    "size": "500 ml",
+    "price": 20,
+    "inStock": true,
+    "categories": [
+      "Djeca",
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/tecno-gvozdje.webp"
+  },
+  {
+    "id": "collagen-gold-retinol",
+    "name": "Collagen Gold Retinol",
+    "size": "500 ml",
+    "price": 40.5,
+    "inStock": true,
+    "categories": [
+      "Sve",
+      "Kolageni"
+    ],
+    "image": "/products/collagen-gold-retinol.webp"
+  },
+  {
+    "id": "marine-beauty-collagen",
+    "name": "Collagen Marine Beauty 10.000 mg",
+    "size": "30 x 25 ml shots",
+    "price": 60,
+    "inStock": true,
+    "categories": [
+      "Sve",
+      "Kolageni"
+    ],
+    "image": "/products/marine-beauty-collagen.webp"
+  },
+  {
+    "id": "enkapsulirani-probiotik",
+    "name": "Enkapsulirani Probiotik",
+    "size": "500 ml",
+    "price": 20.45,
+    "inStock": true,
+    "categories": [
+      "Sve",
+      "Djeca",
+      "Dodaci ishrani"
+    ],
+    "image": "/products/enkapsulirani-probiotik.webp"
+  },
+  {
+    "id": "serum-retinol",
+    "name": "Serum Retinol",
+    "size": "30 ml",
+    "price": 25.9,
+    "inStock": true,
+    "categories": [
+      "Sve"
+    ],
+    "image": "/products/serum-retinol.webp"
+  },
+  {
+    "id": "krema-nocna-retinol",
+    "name": "Noćna Krema Retinol",
+    "size": "50 ml",
+    "price": 25.9,
+    "inStock": true,
+    "categories": [
+      "Sve"
+    ],
+    "image": "/products/krema-nocna-retinol.webp"
+  },
+  {
+    "id": "dnevna-krema-retinol",
+    "name": "Dnevna Retinol Krema",
+    "size": "50ml",
+    "price": 25.9,
+    "inStock": true,
+    "categories": [
+      "Sve"
+    ],
+    "image": "/products/dnevna-krema-retinol.webp"
+  },
+  {
+    "id": "cal-mag",
+    "name": "Cal-Mag",
+    "size": "500 ml",
+    "price": 20.45,
+    "inStock": false,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/cal-mag.webp"
+  },
+  {
+    "id": "kolagen-10000-marine-pure-peptide",
+    "name": "Marine Collagen 10.000 mg",
+    "size": "500 ml",
+    "price": 35.5,
+    "inStock": true,
+    "categories": [
+      "Najprodavanije",
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/kolagen-10000-marine-pure-peptide.webp"
+  },
+  {
+    "id": "anti-acne",
+    "name": "Anti Acne",
+    "size": "500 ml",
+    "price": 21.95,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/anti-acne.webp"
+  },
+  {
+    "id": "ultra-multivitamin",
+    "name": "Ultra+ Multivitamin",
+    "size": "500 ml",
+    "price": 24,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/ultra-multivitamin.webp"
+  },
+  {
+    "id": "super-multivitamin",
+    "name": "Super Immuno Boost Multivitamin",
+    "size": "25 ml x 30 shots",
+    "price": 54,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/super-multivitamin.webp"
+  },
+  {
+    "id": "collagen-10000-joint-shots",
+    "name": "Collagen 10.000 mg Joint",
+    "size": "30 x 25 ml Shots",
+    "price": 56,
+    "inStock": true,
+    "categories": [
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/collagen-10000-joint-shots.webp"
+  },
+  {
+    "id": "ginseng-energy",
+    "name": "Ginseng Energy",
+    "size": "500 ml",
+    "price": 26.1,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/ginseng-energy.webp"
+  },
+  {
+    "id": "kolagen-joint-support",
+    "name": "Joint Support Max",
+    "size": "500 ml",
+    "price": 36,
+    "inStock": true,
+    "categories": [
+      "Kolageni",
+      "Najprodavanije",
+      "Sve"
+    ],
+    "image": "/products/kolagen-joint-support.webp"
+  },
+  {
+    "id": "man50-multivitamin",
+    "name": "Man 50+ Multivitamin",
+    "size": "500 ml",
+    "price": 10.97,
+    "regularPrice": 21.95,
+    "inStock": false,
+    "categories": [
+      "Sve",
+      "Dodaci ishrani"
+    ],
+    "image": "/products/man50-multivitamin.webp"
+  },
+  {
+    "id": "man-multivitamin",
+    "name": "Man Multivitamin",
+    "size": "500 ml",
+    "price": 21.95,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/man-multivitamin.webp"
+  },
+  {
+    "id": "woman-multivitamin",
+    "name": "Woman Multivitamin",
+    "size": "500 ml",
+    "price": 21.95,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/woman-multivitamin.webp"
+  },
+  {
+    "id": "kolagen-dekuxe",
+    "name": "Collagen Deluxe",
+    "size": "500 ml",
+    "price": 50,
+    "inStock": true,
+    "categories": [
+      "Sve",
+      "Kolageni"
+    ],
+    "image": "/products/kolagen-dekuxe.webp"
+  },
+  {
+    "id": "glucosamine-max-1600-mg",
+    "name": "Glucosamine Max 1600 mg",
+    "size": "500 ml",
+    "price": 21.5,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/glucosamine-max-1600-mg.webp"
+  },
+  {
+    "id": "magnesium-bisglycinate-4-000-mg",
+    "name": "Magnesium Bisglycinate 4 000 mg",
+    "size": "500 ml",
+    "price": 24,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Sve"
+    ],
+    "image": "/products/magnesium-bisglycinate-4-000-mg.webp"
+  },
+  {
+    "id": "collagen-dream",
+    "name": "Collagen Dream",
+    "size": "500 ml",
+    "price": 35.95,
+    "inStock": true,
+    "categories": [
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/collagen-dream.webp"
+  },
+  {
+    "id": "swedish-nutra-marine-collagen-15-000-mg-shot-sa-elastinom",
+    "name": "Marine Collagen 15.000 mg",
+    "size": "25 mg x 10 shots",
+    "price": 29,
+    "inStock": true,
+    "categories": [
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/swedish-nutra-marine-collagen-15-000-mg-shot-sa-elastinom.webp"
+  },
+  {
+    "id": "kolagen-15-000-marine",
+    "name": "Marine Collagen 15.000",
+    "size": "500 ml",
+    "price": 47,
+    "inStock": true,
+    "categories": [
+      "Najprodavanije",
+      "Kolageni",
+      "Sve"
+    ],
+    "image": "/products/kolagen-15-000-marine.webp"
+  },
+  {
+    "id": "novi-proizvod-2",
+    "name": "Magnesium Bisglicinat",
+    "size": "500 ml",
+    "price": 22.5,
+    "inStock": true,
+    "categories": [
+      "Dodaci ishrani",
+      "Najprodavanije",
+      "Sve"
+    ],
+    "image": "/products/novi-proizvod-2.webp"
+  }
+]
