@@ -85,7 +85,8 @@ export const formatPrice = (value: number) => `${value.toFixed(2).replace('.', '
 /** Prve rečenice kratkog opisa, za kraći prikaz. */
 export function teaser(product: Product, limit = 150) {
   // rečenica se završava tačkom iza koje slijedi razmak i veliko slovo (ne "12.000 mg")
-  const sentences = product.details.summary.split(/(?<=[.!?])\s+(?=[A-ZČĆŠĐŽ„"])/)
+  // bez "lookbehind" izraza: stariji iPhone (iOS ispod 16.4) zbog njega ne prikaže cijeli sajt
+  const sentences = product.details.summary.replace(/([.!?])\s+(?=[A-ZČĆŠĐŽ„"])/g, '$1\n').split('\n')
   let text = ''
   for (const sentence of sentences) {
     if (text && (text + ' ' + sentence).length > limit) break
