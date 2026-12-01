@@ -60,7 +60,9 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
   const rollIn = useRef<gsap.core.Tween | null>(null)
   const root = useRef<HTMLElement>(null)
   const trigger = useRef<ScrollTrigger | null>(null)
-  const manual = useRef(0)
+  // položaj točka kad nije vezan za skrol (telefon: prevlačenje lijevo-desno)
+  const pos = useRef({ v: 0 })
+  const dragged = useRef(0)
   const [active, setActive] = useState(0)
   const product = products[active]
 
@@ -111,7 +113,7 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
         if (requested || disposed) return
         requested = true
         import('./BottleStage')
-          .then(({ createStage }) => createStage(host, products.map((p) => p.image)))
+          .then(({ createStage }) => createStage(host, products.map((p) => p.image), lite))
           .then((created) => {
             if (disposed) return created?.dispose()
             if (!created) return
@@ -122,56 +124,133 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
       }
       if (still) load3d()
 
+      // u stil se upisuje samo kad se vrijednost promijeni (manje preračunavanja u pregledaču)
+      const written = new WeakMap<HTMLElement, Record<string, string>>()
+      const put = (node: HTMLElement, prop: string, value: string) => {
+        const seen = written.get(node) ?? {}
+        if (seen[prop] === value) return
+        seen[prop] = value
+        written.set(node, seen)
+        node.style.setProperty(prop, value)
+      }
+
+      // Računar: točak se okreće skrolom. Telefon i tablet: prevlačenje lijevo-desno,
+      // a skrol nadolje normalno vodi dalje kroz sajt.
+      let lite = false
       const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        trigger.current = ScrollTrigger.create({
-          trigger: el,
-          start: 'top top',
-          end: `+=${(n - 1) * PER_SLIDE}`,
-          pin: true,
-        })
-        // na ulasku se točak dokotrlja s desne strane
-        rollIn.current = gsap.fromTo(
-          intro,
-          { v: 1.4 },
-          { v: 0, duration: 2.4, ease: 'expo.out', paused: true, onComplete: load3d },
-        )
-        if (document.documentElement.dataset.intro === 'done') rollIn.current.play()
-        return () => {
-          rollIn.current = null
-          trigger.current = null
+      mm.add(
+        // "any" je uvijek tačan: GSAP pokreće funkciju samo ako bar jedan uslov važi
+        { any: 'all', desk: '(min-width: 801px) and (pointer: fine)', calm: '(prefers-reduced-motion: reduce)' },
+        (ctx) => {
+          const { desk, calm } = ctx.conditions as { desk: boolean; calm: boolean }
+          lite = !desk
+          el.dataset.mode = desk ? 'scroll' : 'swipe'
+          if (desk && !calm) {
+            trigger.current = ScrollTrigger.create({
+              trigger: el,
+              start: 'top top',
+              end: `+=${(n - 1) * PER_SLIDE}`,
+              pin: true,
+            })
+          }
+          if (!calm) {
+            // na ulasku se točak dokotrlja s desne strane
+            rollIn.current = gsap.fromTo(
+              intro,
+              { v: 1.4 },
+              { v: 0, duration: 2.4, ease: 'expo.out', paused: true, onComplete: load3d },
+            )
+            if (document.documentElement.dataset.intro === 'done') rollIn.current.play()
+          }
+          return () => {
+            rollIn.current = null
+            trigger.current = null
+            intro.v = 0
+          }
+        },
+      )
+
+      // prevlačenje prstom (ili mišem u režimu za dodir)
+      let drag: { id: number; x: number; y: number; start: number; on: boolean; t: number; vx: number } | null = null
+      const width = () => Math.min(el.clientWidth, 520)
+      const onDown = (event: PointerEvent) => {
+        if (el.dataset.mode !== 'swipe' || (event.pointerType === 'mouse' && event.button !== 0)) return
+        gsap.killTweensOf(pos.current)
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: pos.current.v, on: false, t: performance.now(), vx: 0 }
+      }
+      const onDrag = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.id) return
+        const dx = event.clientX - drag.x
+        const dy = event.clientY - drag.y
+        if (!drag.on) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) return void (drag = null) // to je skrol nadolje
+          if (Math.abs(dx) < 10) return
+          drag.on = true
+          el.dataset.moved = 'true'
         }
-      })
+        const now = performance.now()
+        const next = gsap.utils.clamp(-0.35, n - 0.65, drag.start - dx / width())
+        drag.vx = (next - pos.current.v) / Math.max(1, now - drag.t)
+        drag.t = now
+        pos.current.v = next
+      }
+      const onUp = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.id) return
+        if (drag.on) {
+          dragged.current = performance.now()
+          // već i kratak potez (ili brzo "bacanje") prelazi na sljedeći proizvod
+          const from = Math.round(drag.start)
+          const moved = pos.current.v - from
+          const fling = drag.vx * 220
+          let step = Math.round(moved)
+          if (step === 0 && (Math.abs(moved) > 0.1 || Math.abs(fling) > 0.25)) step = Math.sign(Math.abs(moved) > 0.1 ? moved : fling)
+          const target = gsap.utils.clamp(0, n - 1, from + step)
+          gsap.to(pos.current, { v: target, duration: 0.55, ease: 'power3.out' })
+        }
+        drag = null
+      }
+      el.addEventListener('pointerdown', onDown)
+      window.addEventListener('pointermove', onDrag, { passive: true })
+      window.addEventListener('pointerup', onUp)
+      window.addEventListener('pointercancel', onUp)
 
       const render = () => {
         if (!visible) return
         // dok je ulaz preko stranice, dovoljan je jedan nacrtan kadar
         if (current !== -1 && document.documentElement.dataset.intro !== 'done') return
-        const raw = trigger.current ? trigger.current.progress * (n - 1) : manual.current
-        // svaki proizvod malo "zastane" u sredini, pa se točak okrene do sljedećeg
-        const i = Math.min(Math.floor(raw), n - 2)
-        const t = raw - i
-        const display = i + ease(gsap.utils.clamp(0, 1, (t - 0.22) / 0.56)) - intro.v
+        // dok su otvoreni detalji ili korpa, stranica ispod miruje (zamućena je, a ovako se štedi grafika)
+        if (current !== -1 && document.body.style.overflow === 'hidden') return
+        let display: number
+        if (trigger.current) {
+          const raw = trigger.current.progress * (n - 1)
+          // svaki proizvod malo "zastane" u sredini, pa se točak okrene do sljedećeg
+          const i = Math.min(Math.floor(raw), n - 2)
+          const t = raw - i
+          display = i + ease(gsap.utils.clamp(0, 1, (t - 0.22) / 0.56)) - intro.v
+        } else {
+          display = pos.current.v - intro.v
+        }
 
-        wheel.style.transform = `rotate(${(-display * STEP).toFixed(3)}deg)`
+        put(wheel, 'transform', `rotate(${(-display * STEP).toFixed(2)}deg)`)
         items.forEach((item, k) => {
           const d = Math.abs(k - display)
-          item.style.setProperty('--s', (1 - Math.min(d, 2) * 0.11).toFixed(3))
+          put(item, 'opacity', d > 2.7 ? '0' : '1')
+          put(item, 'z-index', String(10 - Math.round(d)))
+          if (stage) return // slike su tada sakrivene, ne treba ih mijenjati
+          put(item, '--s', (1 - Math.min(d, 2) * 0.11).toFixed(2))
           // bez 3D-a: proizvodi koji nisu u sredini su zamućeni
-          item.style.setProperty('--b', `${(Math.min(d, 1) * 7).toFixed(2)}px`)
-          item.style.opacity = d > 2.7 ? '0' : '1'
-          item.style.zIndex = String(10 - Math.round(d))
+          put(item, '--b', `${(Math.min(d, 1) * 7).toFixed(1)}px`)
         })
 
-        // zamućenje dok se točak brzo okreće
+        // zamućenje dok se točak brzo okreće (na telefonu isključeno, jer je skupo)
         const speed = Math.abs(display - last)
         last = display
-        blur += (Math.min(speed * 120, 8) - blur) * 0.25
-        const filter = blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : 'none'
+        blur = lite ? 0 : blur + (Math.min(speed * 120, 8) - blur) * 0.25
+        const filter = blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : 'none'
 
         if (stage) {
-          wheel.style.filter = 'none'
-          host.style.filter = filter
+          put(wheel, 'filter', 'none')
+          put(host, 'filter', filter)
           // isti raspored kao HTML točak: centar ispod ekrana, proizvodi na krugu
           const ox = el.clientWidth * cx - mouse.x * 14
           const oy = el.clientHeight * cy + radius - mouse.y * 8
@@ -190,15 +269,15 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
           })
           stage.render(poses, still ? 0 : performance.now(), !still, still ? 0 : mouse.x)
         } else {
-          wheel.style.filter = filter
+          put(wheel, 'filter', filter)
         }
 
         const p = gsap.utils.clamp(0, 1, display / (n - 1))
-        el.style.setProperty('--bg', bgAt(p))
-        el.style.setProperty('--blob', blobAt(p))
-        el.style.setProperty('--mx', mouse.x.toFixed(3))
-        el.style.setProperty('--my', mouse.y.toFixed(3))
-        el.dataset.moved = String(display > 0.3)
+        put(el, '--bg', bgAt(p))
+        put(el, '--blob', blobAt(p))
+        put(el, '--mx', mouse.x.toFixed(2))
+        put(el, '--my', mouse.y.toFixed(2))
+        if (display > 0.3) el.dataset.moved = 'true'
 
         const index = gsap.utils.clamp(0, n - 1, Math.round(display))
         if (index !== current) {
@@ -226,6 +305,10 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
         el.classList.remove('reel--3d')
         gsap.ticker.remove(render)
         observer.disconnect()
+        el.removeEventListener('pointerdown', onDown)
+        window.removeEventListener('pointermove', onDrag)
+        window.removeEventListener('pointerup', onUp)
+        window.removeEventListener('pointercancel', onUp)
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('resize', size)
         mm.revert()
@@ -242,11 +325,22 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
   const go = (index: number) => {
     const t = trigger.current
     if (t) scrollToY(t.start + (index / (slides.length - 1)) * (t.end - t.start))
-    else manual.current = index
+    else gsap.to(pos.current, { v: index, duration: 0.6, ease: 'power3.out', overwrite: true })
   }
 
-  // klik na bočni proizvod ga dovodi u sredinu, a klik na srednji otvara detalje
-  const open = (index: number) => (index === active ? onDetails(products[index]) : go(index))
+  // klik na bočni proizvod ga dovodi u sredinu, a klik na srednji otvara detalje;
+  // klik koji je zapravo kraj prevlačenja se ignoriše
+  const open = (index: number) => {
+    if (performance.now() - dragged.current < 350) return
+    if (index === active) onDetails(products[index])
+    else go(index)
+  }
+
+  // strelice na telefonu: isto kao prevlačenje, za one koji radije dodiruju
+  const step = (delta: number) => {
+    if (performance.now() - dragged.current < 350) return
+    go(Math.min(products.length - 1, Math.max(0, active + delta)))
+  }
 
   const bottleElement = () => root.current!.querySelectorAll('.reel__item')[active]
 
@@ -392,6 +486,21 @@ export default function Reel({ ready, onAdd, onDetails }: Props) {
           <button key={item.id} aria-label={`Prikaži: ${item.name}`} aria-pressed={k === active} onClick={() => go(k)} />
         ))}
       </div>
+      <button className="reel__arrow reel__arrow--prev" aria-label="Prethodni proizvod" disabled={active === 0} onClick={() => step(-1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <button
+        className="reel__arrow reel__arrow--next"
+        aria-label="Sljedeći proizvod"
+        disabled={active === products.length - 1}
+        onClick={() => step(1)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
       <div className="reel__hint" aria-hidden="true">
         <i />
       </div>

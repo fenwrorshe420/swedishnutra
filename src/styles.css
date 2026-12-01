@@ -574,8 +574,7 @@ a {
   z-index: 30;
   inset: 0;
   pointer-events: none;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -1048,13 +1047,11 @@ a {
 
 @keyframes blob {
   50% {
-    border-radius: 58% 42% 40% 60% / 56% 60% 40% 44%;
-    rotate: 12deg;
+    transform: rotate(12deg) scale(1.03);
   }
 
   100% {
-    border-radius: 40% 60% 54% 46% / 48% 44% 56% 52%;
-    rotate: -8deg;
+    transform: rotate(-8deg) scale(0.98);
   }
 }
 
@@ -1588,4 +1585,140 @@ a {
 
 .nav--waiting .nav__logo img {
   visibility: hidden;
+}
+
+/* ---- glatkoća: zamućeni i animirani slojevi dobijaju svoj sloj na grafičkoj kartici ---- */
+.reel__blob,
+.reel__ambient i,
+.reel__float,
+.vitamins__float,
+.vitamins__glow,
+.vitamins__layer {
+  will-change: transform;
+}
+
+.reel__ambient img {
+  will-change: opacity, transform;
+}
+
+/* režim za dodir: prevlačenje lijevo-desno mijenja proizvod, a skrol nadolje ide dalje */
+.reel[data-mode='swipe'] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reel[data-mode='swipe'] .reel__item {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* strelice lijevo-desno (samo u režimu za dodir) */
+.reel__arrow {
+  display: none;
+}
+
+.reel[data-mode='swipe'] .reel__hint {
+  display: none;
+}
+
+.reel[data-mode='swipe'] .reel__arrow {
+  position: absolute;
+  z-index: 4;
+  top: var(--cy);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  translate: 0 -50%;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.94));
+  box-shadow: inset 0 -2px 6px rgba(7, 26, 46, 0.06), 0 10px 22px -10px rgba(7, 26, 46, 0.55);
+  color: color-mix(in srgb, var(--blob) 85%, #000);
+  transition: opacity 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reel__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reel__arrow--prev {
+  left: 10px;
+}
+
+.reel__arrow--next {
+  right: 10px;
+}
+
+.reel[data-mode='swipe'] .reel__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* prije prvog prevlačenja strelica blago "kuca", kao znak da se proizvodi mijenjaju */
+.reel[data-mode='swipe']:not([data-moved='true']) .reel__arrow--next {
+  animation: nudge 1.6s ease-in-out 3s 3;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@media (max-width: 1099px), (pointer: coarse) {
+  /* manje zamućenja na telefonu: isti izgled, mnogo manje posla za grafiku */
+  .reel__ambient img {
+    filter: blur(40px) saturate(1.6);
+  }
+
+  .reel__ambient i {
+    filter: blur(24px);
+    animation: none;
+  }
+
+  .reel__panel {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+    backdrop-filter: none;
+  }
+
+  .reel__panel::after,
+  .reel__blob {
+    animation: none;
+  }
+
+  .reel__fruits--back .reel__float,
+  .reel__float.is-blur {
+    filter: none;
+    opacity: 0.75;
+  }
+
+  .vitamins__glow {
+    animation: none;
+  }
+
+  .vitamins__layer--back svg {
+    filter: none;
+  }
+
+  .shop .card {
+    transition: box-shadow 0.35s;
+  }
+
+  .grain {
+    display: none;
+  }
 }

@@ -35,20 +35,23 @@ function loadImage(src: string) {
   })
 }
 
-// mjeri obris boce red po red prema providnosti slike
+// mjeri obris boce red po red prema providnosti slike; za obris je dovoljna manja kopija (brže)
 function measure(image: HTMLImageElement) {
+  const scale = Math.min(1, 480 / image.height)
+  const w = Math.max(1, Math.round(image.width * scale))
+  const h = Math.max(1, Math.round(image.height * scale))
   const canvas = document.createElement('canvas')
-  canvas.width = image.width
-  canvas.height = image.height
+  canvas.width = w
+  canvas.height = h
   const context = canvas.getContext('2d', { willReadFrequently: true })!
-  context.drawImage(image, 0, 0)
-  const { data } = context.getImageData(0, 0, image.width, image.height)
+  context.drawImage(image, 0, 0, w, h)
+  const { data } = context.getImageData(0, 0, w, h)
 
-  const rows = Array.from({ length: image.height }, (_, y) => {
+  const rows = Array.from({ length: h }, (_, y) => {
     let left = -1
     let right = -1
-    for (let x = 0; x < image.width; x++) {
-      if (data[(y * image.width + x) * 4 + 3] > 150) {
+    for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 150) {
         if (left < 0) left = x
         right = x
       }
@@ -64,11 +67,12 @@ function measure(image: HTMLImageElement) {
     .filter((r) => r && r.width > widest * 0.9)
     .map((r) => (r!.left + r!.right) / 2)
     .sort((a, b) => a - b)
-  return { rows, top, bottom, center: centers[Math.floor(centers.length / 2)] }
+  // sve mjere su u pikselima umanjene kopije (w × h)
+  return { rows, top, bottom, center: centers[Math.floor(centers.length / 2)], w, h }
 }
 
 function build(image: HTMLImageElement) {
-  const { rows, top, bottom, center } = measure(image)
+  const { rows, top, bottom, center, w, h } = measure(image)
   const body = bottom - top
   const SAMPLES = 150
   const raw = Array.from({ length: SAMPLES + 1 }, (_, i) => {
@@ -103,8 +107,8 @@ function build(image: HTMLImageElement) {
     uniforms: {
       opacity: { value: 1 },
       map: { value: texture },
-      across: { value: new THREE.Vector2(center / image.width, image.width / body) },
-      down: { value: new THREE.Vector2(top / image.height, body / image.height) },
+      across: { value: new THREE.Vector2(center / w, w / body) },
+      down: { value: new THREE.Vector2(top / h, body / h) },
     },
     vertexShader: /* glsl */ `
       varying vec3 vLocal;
@@ -152,12 +156,12 @@ function build(image: HTMLImageElement) {
     geometry,
     material,
     texture,
-    width: image.width,
-    height: image.height,
+    width: w,
+    height: h,
     body,
     // gdje je centar slike u jedinicama modela (1 = visina boce)
-    centerY: (bottom - image.height / 2) / body,
-    axisX: (center - image.width / 2) / body,
+    centerY: (bottom - h / 2) / body,
+    axisX: (center - w / 2) / body,
     maxRadius: Math.max(...radius),
   }
 }
@@ -179,22 +183,31 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t)
 }
 
-export async function createStage(host: HTMLElement, sources: string[]): Promise<Stage | null> {
-  // dva platna: "meko" (zamućeno CSS-om) za boce sa strane i oštro za bocu u sredini
-  let soft: THREE.WebGLRenderer
+/**
+ * lite (telefon i tablet): jedno platno i manja rezolucija; boce sa strane su samo prozirnije,
+ * jer je zamućenje cijelog platna preskupo za telefon.
+ */
+export async function createStage(host: HTMLElement, sources: string[], lite = false): Promise<Stage | null> {
+  // računar: "meko" platno (zamućeno CSS-om) za boce sa strane i oštro za bocu u sredini
+  let soft: THREE.WebGLRenderer | null = null
   let sharp: THREE.WebGLRenderer
   try {
-    soft = new THREE.WebGLRenderer({ alpha: true, antialias: false })
-    sharp = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    if (!lite) soft = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' })
+    sharp = new THREE.WebGLRenderer({ alpha: true, antialias: !lite, powerPreference: 'high-performance' })
   } catch {
+    soft?.dispose()
     return null // bez WebGL-a ostaju obične slike
   }
 
   const images = await Promise.all(sources.map(loadImage))
-  soft.setPixelRatio(0.6) // ionako je zamućeno, pa manja rezolucija štedi rad
-  sharp.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  soft.domElement.classList.add('is-soft')
-  host.append(soft.domElement, sharp.domElement)
+  sharp.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.75 : 2))
+  if (soft) {
+    soft.setPixelRatio(0.6) // ionako je zamućeno, pa manja rezolucija štedi rad
+    soft.domElement.classList.add('is-soft')
+    host.append(soft.domElement)
+  }
+  host.append(sharp.domElement)
+  const renderers = soft ? [soft, sharp] : [sharp]
 
   const scene = new THREE.Scene()
   // kamera u pikselima ekrana, da se boce poklope s HTML rasporedom
@@ -219,19 +232,31 @@ export async function createStage(host: HTMLElement, sources: string[]): Promise
     scene.add(pivot)
     return { ...model, pivot, axis, shadowMaterial, blur: 0, visible: false }
   }
+  // svaka boca se priprema kad je uređaj slobodan, a slika se odmah šalje grafičkoj kartici,
+  // da ne bi sve odjednom pri prvom crtanju (to je ranije izazivalo kratak zastoj)
+  const idle = () =>
+    new Promise<void>((resolve) =>
+      'requestIdleCallback' in window
+        ? window.requestIdleCallback(() => resolve(), { timeout: 250 })
+        : setTimeout(resolve, 16),
+    )
   const models: Array<ReturnType<typeof prepare>> = []
   for (const image of images) {
-    models.push(prepare(image))
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await idle()
+    const model = prepare(image)
+    sharp.initTexture(model.texture)
+    models.push(model)
   }
+  await idle()
+  sharp.compile(scene, camera)
+  if (soft) soft.compile(scene, camera)
 
   let width = 1
   let height = 1
   const resize = new ResizeObserver(() => {
     width = host.clientWidth || 1
     height = host.clientHeight || 1
-    soft.setSize(width, height, false)
-    sharp.setSize(width, height, false)
+    for (const renderer of renderers) renderer.setSize(width, height, false)
     camera.right = width
     camera.top = height
     camera.updateProjectionMatrix()
@@ -241,7 +266,7 @@ export async function createStage(host: HTMLElement, sources: string[]): Promise
   // isti prizor se crta na oba platna; svaka boca je na mekom platnu onoliko koliko je daleko od sredine
   const pass = (renderer: THREE.WebGLRenderer, blurred: boolean) => {
     for (const model of models) {
-      const amount = blurred ? model.blur : 1 - model.blur
+      const amount = lite ? 1 - model.blur * 0.55 : blurred ? model.blur : 1 - model.blur
       model.pivot.visible = model.visible && amount > 0.01
       model.material.uniforms.opacity.value = amount
       model.shadowMaterial.opacity = amount
@@ -266,7 +291,7 @@ export async function createStage(host: HTMLElement, sources: string[]): Promise
         const turn = gsapClamp(pose.offset * 0.32, -0.38, 0.38)
         model.axis.rotation.y = (sway ? Math.sin(time / 1400 + k * 1.7) * 0.3 : 0) - turn + pointer * 0.22
       })
-      pass(soft, true)
+      if (soft) pass(soft, true)
       pass(sharp, false)
     },
     dispose() {
@@ -279,7 +304,7 @@ export async function createStage(host: HTMLElement, sources: string[]): Promise
       })
       plane.dispose()
       shadow.dispose()
-      for (const renderer of [soft, sharp]) {
+      for (const renderer of renderers) {
         renderer.dispose()
         renderer.domElement.remove()
       }
